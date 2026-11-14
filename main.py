@@ -15,6 +15,15 @@ def afficher():
         return
     for numero, titre in taches:
         print(f"{numero} - {titre}")
+def rechercher():
+    mot = input("Mot-clé : ").strip().lower()
+    trouve = False
+    for numero, titre in taches:
+        if mot in titre.lower():
+            print(f"{numero} - {titre}")
+            trouve = True
+    if not trouve:
+        print("Aucune tâche trouvée.")
 
 while True:
     print("\n=== GESTION DES TÂCHES ===")
@@ -27,5 +36,7 @@ while True:
     elif choix == "0":
         print("Au revoir !")
         break
+    elif choix == "3":
+        rechercher()
     else:
         print("Erreur : option invalide.")
